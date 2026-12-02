@@ -1,29 +1,27 @@
 # Portfolio project context
 
 Personal portfolio of Nakulan T (AI Engineer, Chennai). Live root site: https://nakulant.github.io/portfolio/.
-Current design lives on branch `sculpture`, which is not yet merged or deployed.
+The live design is branch `sculpture` (name is historical): `npm run deploy` from it publishes `dist` to `gh-pages`, which serves the site.
 
 ## Design (owner's direction: one attractive theme, no multi-page / POV "street" navigation)
 - **One normal scrolling page**, light and editorial:
   - Colours: warm paper `#f3efe7`, ink `#141414`, a single cobalt accent `#2f4bff`.
   - Fonts: Instrument Serif (display), Inter Tight (body), JetBrains Mono (labels).
-- **One 3D element** (`src/sculpture.js`): a liquid chrome/iridescent blob.
-  - It sits in a fixed canvas on the right of the viewport; on screens under 900px it sits behind the hero only.
-  - Vertex noise is added to `MeshPhysicalMaterial` via `onBeforeCompile`. Normals are rebuilt from two neighbouring displaced points.
-  - Its palette comes from a baked studio environment: a dark room with cobalt, orange, pink and white panels.
-  - **The camera never moves.** Each `<section data-mood="…">` sets target noise amp/freq/spin (`MOODS`), so the sculpture "breathes" differently per section.
-  - The pointer tilts it, and it swells when the cursor is near.
+- **No 3D.** The owner removed the liquid-chrome sculpture on 2026-12-02 ("the 3D stuff is not needed"); `three` is uninstalled. Don't add a 3D or WebGL element back unless asked. The old version is in git history and on `archive/five-worlds`.
+- Layout: content sits in one centred column up to 1200px (`--col`); the nav lines up with it. Under 900px content is full width.
 - Content comes from `src/data.js`; layout and markup are in `src/App.jsx`; all CSS is in `src/styles.css`.
+- Section order (ids): `top` (hero), `numbers`, `work`, `open-source`, `writing`, `method`, `projects`, `stack`, `path`, `contact`. (`data-mood` attributes are leftovers from the sculpture and do nothing.)
+- `data.js` keys: `profile`, `links`, `stats`, `cert` (AWS certification shown as a badge in the hero), `work` (ranked by importance, how uncommon it is and AI/ML fit: vision → quote pricing → observability → RAG → dance → CI → tracking → LBW → cattle → Keycloak → Flutter; optional `link` renders under the tags), `openSource` (published tools with a repo/package link and a blog-post link), `blog` (`home`, `feed`), `posts` (static fallback for Writing), `principles`, `stack`, `timeline`, `projects` (ranked, uncommon AI/ML first; optional `post` adds a "Read the post" link).
+- Writing fetches `blog.feed` (https://nakulant.github.io/rss.xml) at runtime and shows up to 4 items; `posts` renders first and stays if the fetch fails. The nav's Blog link goes to https://nakulant.github.io/blog/ (a separate site/repo).
+- Hero photo: plain circle, 240px (168px under 900px), with the AWS certification badge beside it (below it on phones). Source `src/assets/profile.jpg` is 900×957.
 
 ## Performance rules (the owner has complained about lag before)
-- DPR is capped at 1.5, with adaptive step-down when frames exceed 21ms.
-- Rendering stops when the tab is hidden or the canvas is off-screen.
-- No `backdrop-filter` over the WebGL canvas. It forces a re-blur every frame.
-- No React StrictMode (it would double-create the WebGL context).
+- Keep the page light: no WebGL, no `backdrop-filter`, no heavy scroll effects.
 
 ## Content rules (from the owner)
 - Solution-first: problem, then what was built, then tools. No client names, and never the word "client".
-- Real figures only: ~30 FPS, 4 Grafana dashboards, 98% (LBW), 93.59% cattle. Never invent metrics.
+- Real figures only: ~30 FPS, 4 Grafana dashboards, 98% (LBW), 93.59% cattle, 97.8% of test quotes within ±5% (quote pricing). Never invent metrics.
+- The quote-pricing work item must stay unnamed (it's a customer project).
 - Profile photo is plain, with no effects on it.
 
 ## Commands
@@ -31,7 +29,7 @@ Current design lives on branch `sculpture`, which is not yet merged or deployed.
 `vite.config.js` `base` = `VITE_BASE` or `/portfolio/`.
 
 ## Branches
-- `main`: the live site.
+- `main`: the older site; no longer what's deployed.
 - `hermes-theme`, `rl-portfolio`, `multi-mode`: older experiments.
 - `archive/five-worlds`: the full 3D five-worlds version with Bit, the guide character. The owner rejected it as over-hyped and too POV, but it was kept for possible future use.
-- `sculpture`: current.
+- `sculpture`: current branch (deployed to `gh-pages`); despite the name, the sculpture has been removed.

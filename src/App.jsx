@@ -1,10 +1,48 @@
-import { useEffect, useRef } from 'react';
-import { createSculpture } from './sculpture';
-import { profile, links, stats, work, principles, stack, timeline, projects } from './data';
+import { useEffect, useState } from 'react';
+import { profile, cert, links, stats, work, openSource, blog, posts, principles, stack, timeline, projects } from './data';
 import photo from './assets/profile.jpg';
 
 const pad = (n) => String(n).padStart(2, '0');
 const fmt = (s) => `${s.prefix || ''}${s.decimals ? s.value.toFixed(s.decimals) : s.value}${s.suffix}`;
+
+// "Dec 2, 2026". UTC so a midnight-GMT pubDate doesn't slip to the day before in the Americas.
+const dateFmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const toDate = (d) => { const t = new Date(d); return Number.isNaN(t.getTime()) ? null : t; };
+
+const MAX_POSTS = 4;
+const BLOG_ORIGIN = new URL(blog.home).origin;
+
+function parseFeed(xml) {
+  const doc = new DOMParser().parseFromString(xml, 'application/xml');
+  if (doc.querySelector('parsererror')) return [];
+  const text = (item, tag) => item.querySelector(tag)?.textContent.trim() || '';
+  return [...doc.querySelectorAll('item')]
+    .map((item) => ({
+      title: text(item, 'title'),
+      description: text(item, 'description'),
+      href: text(item, 'link'),
+      date: text(item, 'pubDate'),
+    }))
+    // only links back to the blog itself
+    .filter((p) => { try { return p.title && new URL(p.href).origin === BLOG_ORIGIN; } catch { return false; } })
+    .slice(0, MAX_POSTS);
+}
+
+// Static list first (no empty flash), swapped for the live RSS items once they load.
+function useLatestPosts() {
+  const [list, setList] = useState(() => posts.slice(0, MAX_POSTS));
+  useEffect(() => {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 8000);
+    fetch(blog.feed, { signal: ctrl.signal })
+      .then((r) => (r.ok ? r.text() : Promise.reject(new Error(`feed ${r.status}`))))
+      .then((xml) => { const items = parseFeed(xml); if (items.length) setList(items); })
+      .catch(() => {}) // keep the static list
+      .finally(() => clearTimeout(timer));
+    return () => { clearTimeout(timer); ctrl.abort(); };
+  }, []);
+  return list;
+}
 
 function Section({ id, mood, label, title, children }) {
   return (
@@ -19,17 +57,7 @@ function Section({ id, mood, label, title, children }) {
 }
 
 export default function App() {
-  const canvas = useRef(null);
-
-  // the sculpture, and its mood following whichever section fills the middle of the screen
-  useEffect(() => {
-    const s = createSculpture(canvas.current);
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) s.setMood(e.target.dataset.mood); });
-    }, { rootMargin: '-45% 0px -45% 0px' });
-    document.querySelectorAll('[data-mood]').forEach((el) => io.observe(el));
-    return () => { io.disconnect(); s.dispose(); };
-  }, []);
+  const latest = useLatestPosts();
 
   // gentle fade-up as things enter
   useEffect(() => {
@@ -45,14 +73,13 @@ export default function App() {
 
   return (
     <>
-      <canvas ref={canvas} className="sculpture" aria-hidden="true" />
-
       <nav className="nav">
         <a href="#top" className="brand">Nakulan T</a>
         <div className="nav-links">
           <a href="#work">Work</a>
           <a href="#projects">Projects</a>
           <a href="#path">Experience</a>
+          <a href={blog.home} className="nav-blog">Blog</a>
           <a href="#contact" className="nav-cta">Contact</a>
         </div>
       </nav>
@@ -60,11 +87,16 @@ export default function App() {
       <main className="page">
         <section id="top" data-mood="hero" className="hero">
           <div className="hero-meta reveal">
-            <img src={photo} alt="Nakulan T" className="avatar" width="56" height="56" />
-            <div>
+            <img src={photo} alt="Nakulan T" className="avatar" width="240" height="240" />
+            <div className="hero-who">
               <div className="hero-role">{profile.role} at {profile.company}</div>
-              <div className="hero-loc">{profile.location} · AWS Certified ML Engineer, Associate</div>
+              <div className="hero-loc">{profile.location}</div>
             </div>
+            <a className="cert" href={cert.href} target="_blank" rel="noreferrer"
+                title={`Issued ${cert.issued} · valid until ${cert.expires} · validation number ${cert.validation}`}>
+                <span className="cert-check" aria-hidden="true">✓</span>
+                {cert.name}
+              </a>
           </div>
           <h1 className="hero-title reveal">
             I build AI that <em>people can trust</em>, run and understand.
@@ -102,10 +134,52 @@ export default function App() {
                     <div><span className="mini">What I built</span><p>{w.solution}</p></div>
                   </div>
                   <ul className="tags">{w.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+                  {w.link && (
+                    <a className="work-link" href={w.link.href} target="_blank" rel="noreferrer">{w.link.label} ↗</a>
+                  )}
                 </div>
               </li>
             ))}
           </ol>
+        </Section>
+
+        <Section id="open-source" mood="oss" label="Open source" title="Tools I've published for others to use.">
+          <ul className="oss">
+            {openSource.map((o) => (
+              <li key={o.name} className="reveal">
+                <div className="oss-head">
+                  <h3 className="pj-name">{o.name}</h3>
+                  <span className="oss-where">{o.where}</span>
+                </div>
+                {o.pkg && <span className="oss-pkg">{o.pkg}</span>}
+                <p className="oss-text">{o.text}</p>
+                <div className="oss-links">
+                  <a href={o.href} target="_blank" rel="noreferrer">{o.hrefLabel} <span aria-hidden="true">↗</span></a>
+                  <a href={o.post}>Read the post <span aria-hidden="true">→</span></a>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="writing" mood="writing" label="Writing" title="Notes on AI agents, CI pipelines and developer tools.">
+          {/* one reveal on the list: items swapped in from the feed are new nodes and must not start hidden */}
+          <ul className="projects posts reveal">
+            {latest.map((p) => {
+              const d = toDate(p.date);
+              return (
+                <li key={p.href}>
+                  <a href={p.href}>
+                    {d && <time className="pj-stack" dateTime={d.toISOString().slice(0, 10)}>{dateFmt.format(d)}</time>}
+                    <span className="pj-name">{p.title}</span>
+                    {p.description && <span className="pj-note">{p.description}</span>}
+                    <span className="pj-go" aria-hidden="true">→</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          <a className="more reveal" href={blog.home}>All posts →</a>
         </Section>
 
         <Section id="method" mood="method" label="How I work">
@@ -124,12 +198,25 @@ export default function App() {
           <ul className="projects">
             {projects.map((p) => (
               <li key={p.name} className="reveal">
-                <a href={p.href} target="_blank" rel="noreferrer">
-                  <span className="pj-name">{p.name}</span>
-                  <span className="pj-stack">{p.stack}</span>
-                  <span className="pj-note">{p.note}</span>
-                  <span className="pj-go" aria-hidden="true">↗</span>
-                </a>
+                {p.href ? (
+                  <a href={p.href} target="_blank" rel="noreferrer">
+                    <span className="pj-name">{p.name}</span>
+                    <span className="pj-stack">{p.stack}</span>
+                    <span className="pj-note">{p.note}</span>
+                    <span className="pj-go" aria-hidden="true">↗</span>
+                  </a>
+                ) : (
+                  <div className="pj-row">
+                    <span className="pj-name">{p.name}</span>
+                    <span className="pj-stack">{p.stack}</span>
+                    <span className="pj-note">{p.note}</span>
+                  </div>
+                )}
+                {p.post && (
+                  <div className="oss-links pj-links">
+                    <a href={p.post}>Read the post →</a>
+                  </div>
+                )}
               </li>
             ))}
           </ul>
