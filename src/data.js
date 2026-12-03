@@ -13,7 +13,7 @@ export const cert = {
   issued: 'Sep 2026',
   expires: 'Sep 2029',
   validation: '652e531520584a58985a9edf1868ebf6',
-  href: 'https://aws.amazon.com/verification',
+  href: 'https://skillsprofile.skillbuilder.aws/user/nakulan-t/certification-badges',
 };
 
 // Add more profiles here (Medium, Kaggle, Hugging Face, X ...) and they show up automatically.
