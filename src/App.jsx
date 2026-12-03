@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { profile, cert, links, stats, work, openSource, blog, posts, principles, stack, timeline, projects } from './data';
+import { Icons } from './icons';
+import { profile, cert, links, work, openSource, blog, posts, principles, stack, timeline, projects } from './data';
 import photo from './assets/profile.jpg';
 
 const pad = (n) => String(n).padStart(2, '0');
-const fmt = (s) => `${s.prefix || ''}${s.decimals ? s.value.toFixed(s.decimals) : s.value}${s.suffix}`;
 
 // "Dec 2, 2026". UTC so a midnight-GMT pubDate doesn't slip to the day before in the Americas.
 const dateFmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
@@ -111,24 +111,16 @@ export default function App() {
           </div>
         </section>
 
-        <Section id="numbers" mood="numbers" label="In numbers">
-          <ul className="numbers">
-            {stats.map((s) => (
-              <li key={s.label} className="reveal">
-                <b>{fmt(s)}</b>
-                <span>{s.label}</span>
-              </li>
-            ))}
-          </ul>
-        </Section>
-
         <Section id="work" mood="work" label="Selected work" title="Problems first, then the system that solves them.">
           <ol className="work">
             {work.map((w, i) => (
               <li key={w.id} className="work-item reveal">
                 <span className="work-n">{pad(i + 1)}</span>
                 <div className="work-main">
-                  <h3>{w.title}</h3>
+                  <div className="work-head">
+                    <h3>{w.title}</h3>
+                    <Icons list={w.icons} />
+                  </div>
                   <div className="work-cols">
                     <div><span className="mini">Problem</span><p>{w.problem}</p></div>
                     <div><span className="mini">What I built</span><p>{w.solution}</p></div>
@@ -149,7 +141,10 @@ export default function App() {
               <li key={o.name} className="reveal">
                 <div className="oss-head">
                   <h3 className="pj-name">{o.name}</h3>
-                  <span className="oss-where">{o.where}</span>
+                  <span className="oss-end">
+                    <Icons list={o.icons} />
+                    <span className="oss-where">{o.where}</span>
+                  </span>
                 </div>
                 {o.pkg && <span className="oss-pkg">{o.pkg}</span>}
                 <p className="oss-text">{o.text}</p>
@@ -203,13 +198,17 @@ export default function App() {
                     <span className="pj-name">{p.name}</span>
                     <span className="pj-stack">{p.stack}</span>
                     <span className="pj-note">{p.note}</span>
-                    <span className="pj-go" aria-hidden="true">↗</span>
+                    <span className="pj-end">
+                      <Icons list={p.icons} />
+                      <span className="pj-go" aria-hidden="true">↗</span>
+                    </span>
                   </a>
                 ) : (
                   <div className="pj-row">
                     <span className="pj-name">{p.name}</span>
                     <span className="pj-stack">{p.stack}</span>
                     <span className="pj-note">{p.note}</span>
+                    <span className="pj-end"><Icons list={p.icons} /></span>
                   </div>
                 )}
                 {p.post && (

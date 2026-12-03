@@ -1,4 +1,4 @@
-// All site content lives here. Add or edit links, projects and stats in one place.
+// All site content lives here. Add or edit links and projects in one place.
 
 export const profile = {
   name: 'Nakulan T',
@@ -24,13 +24,6 @@ export const links = [
   { label: 'Email', handle: 'nakulan.thirukumar@gmail.com', href: 'mailto:nakulan.thirukumar@gmail.com', icon: 'mail' },
 ];
 
-export const stats = [
-  { value: 30, prefix: '~', suffix: ' FPS', label: 'real-time vision across multiple streams' },
-  { value: 4, suffix: '', label: 'Grafana dashboards tracking agent token usage' },
-  { value: 98, suffix: '%', label: 'LBW decision accuracy from one 2D camera' },
-  { value: 93.59, suffix: '%', decimals: 2, label: 'cattle identification accuracy' },
-];
-
 export const marquee = [
   'AWS Bedrock AgentCore', 'Strands Agents', 'LangChain', 'RAG', 'Guardrails', 'SageMaker',
   'PyTorch', 'YOLO', 'DeepStream', 'TensorRT', 'ONNX', 'OpenCV', 'OpenTelemetry', 'Grafana',
@@ -43,6 +36,7 @@ export const marquee = [
 export const work = [
   {
     id: 'vision',
+    icons: ['eye'],
     title: 'Real-time computer vision platform',
     problem: 'Face, plate and OCR analytics had to run on many video streams without dropping frames.',
     solution:
@@ -51,6 +45,7 @@ export const work = [
   },
   {
     id: 'pricing',
+    icons: ['ml', 'lens', 'cloud'],
     title: 'Quote price prediction for engineered parts',
     problem: 'Engineers needed a reliable price for new and modified parts early in a quote, before every input was known.',
     solution:
@@ -59,6 +54,7 @@ export const work = [
   },
   {
     id: 'observability',
+    icons: ['robot', 'chart', 'cloud'],
     title: 'LLM observability',
     problem: 'AI agents were a black box for cost and behaviour.',
     solution:
@@ -68,6 +64,7 @@ export const work = [
   },
   {
     id: 'rag',
+    icons: ['robot', 'shield', 'cloud'],
     title: 'Medical RAG application',
     problem: 'Answers in a medical setting had to be relevant and safe.',
     solution:
@@ -75,8 +72,9 @@ export const work = [
     tags: ['LangChain', 'AgentCore', 'Guardrails'],
   },
   {
-    id: 'dance',
-    title: 'GenAI features for a dance app',
+    id: 'coaching',
+    icons: ['robot', 'eye', 'cloud'],
+    title: 'Personalised AI coaching with pose feedback',
     problem: 'Onboarding had to feel personal, and learners needed feedback on their poses.',
     solution:
       'A personalised plan and a recommendation plan for every new user, plus pose validation over video landmark data turned into actionable feedback.',
@@ -84,6 +82,7 @@ export const work = [
   },
   {
     id: 'ci',
+    icons: ['shield', 'robot', 'terminal'],
     title: 'CI pipeline with AI code review',
     problem: 'The same CI checks were copied between repositories and drifted, with a separate copy for GitLab and for GitHub.',
     solution:
@@ -93,6 +92,7 @@ export const work = [
   },
   {
     id: 'tracking',
+    icons: ['robot', 'chat', 'chart'],
     title: 'Project-tracking assistant',
     problem: 'Managers checked Jira, YouTrack and Zoho People separately to see hours and status.',
     solution:
@@ -101,6 +101,7 @@ export const work = [
   },
   {
     id: 'lbw',
+    icons: ['eye', 'mobile'],
     title: 'LBW decision system',
     problem: 'LBW calls are subjective and hard to verify without expensive multi-camera setups.',
     solution:
@@ -109,6 +110,7 @@ export const work = [
   },
   {
     id: 'cattle',
+    icons: ['eye', 'chart', 'web'],
     title: 'Cattle behaviour monitoring',
     problem: 'Manual observation and electronic tags are slow, costly and error-prone for tracking herd health.',
     solution:
@@ -117,6 +119,7 @@ export const work = [
   },
   {
     id: 'keycloak',
+    icons: ['lock', 'web'],
     title: 'Identity and access with Keycloak',
     problem: 'Sign-in had to match the customer\'s brand, and existing users had to move over safely.',
     solution:
@@ -125,6 +128,7 @@ export const work = [
   },
   {
     id: 'flutter',
+    icons: ['mobile'],
     title: 'Employee engagement app',
     problem: 'Employees needed one place for recognition, points, rewards and company news.',
     solution:
@@ -137,6 +141,7 @@ export const work = [
 export const openSource = [
   {
     name: 'brain',
+    icons: ['robot', 'terminal'],
     where: 'GitHub · MIT',
     text: 'A Claude Code plugin that auto-logs every session, with time spent, into an Obsidian vault and serves those notes back to later sessions through search and read-only MCP tools, so work isn\'t re-investigated.',
     href: 'https://github.com/NakulanT/brain',
@@ -145,6 +150,7 @@ export const openSource = [
   },
   {
     name: 'agentcore-dashboard-metrics',
+    icons: ['robot', 'chart', 'cloud'],
     where: 'PyPI',
     text: 'A Python package that logs per-turn and per-tool-call metrics from LangGraph, Strands and CrewAI agents on AWS Bedrock AgentCore, and generates 4 matching Grafana dashboards from a runtime ARN.',
     href: 'https://pypi.org/project/agentcore-dashboard-metrics/',
@@ -153,6 +159,7 @@ export const openSource = [
   },
   {
     name: 'CI guardian',
+    icons: ['shield', 'robot', 'terminal'],
     pkg: '@ci-guardian/ai-pipeline',
     where: 'npm',
     text: 'One npm package with lint, tests, secret/SAST/dependency scans and an optional AI code review, run the same way from GitLab CI and GitHub Actions.',
@@ -250,13 +257,13 @@ export const timeline = [
 
 // Ranked: uncommon AI / ML work first, then other full-stack builds.
 export const projects = [
-  { name: 'Lineage', stack: 'Kotlin · Reinforcement learning (PPO from scratch)', note: 'Evolving 2D ecosystem; creatures learn while the world runs, on desktop and Android', href: 'https://github.com/NakulanT/lineage', post: 'https://nakulant.github.io/blog/lineage/' },
-  { name: 'LBW Decision System', stack: 'YOLOv8 · OpenCV · FastAPI · React Native', note: '98% accuracy from one 2D camera', href: 'https://github.com/NakulanT/2D-DRS' },
-  { name: 'Cattle Behaviour Analysis', stack: 'YOLOv8 · PyTorch · Flask · React', note: '93.59% identification accuracy', href: 'https://github.com/NakulanT/Cattle-behaviour-analysis' },
-  { name: 'Chennai House Price Prediction', stack: 'Python · XGBoost · Scikit-learn · Flask', note: 'Kaggle dataset', href: 'https://github.com/NakulanT/Chennai-house-price-prediction' },
-  { name: 'Tic Tac Toe AI', stack: 'Python · Flask · Min-Max', note: 'Unbeatable computer player', href: 'https://github.com/NakulanT/Tic-Tac-Toe' },
-  { name: 'E-commerce Site', stack: 'React · Flask · MongoDB · Neo4j', note: 'Full-stack store', href: 'https://github.com/NakulanT/E-Commerse' },
-  { name: 'Real-time Chat', stack: 'React · Firebase · OAuth', note: 'Search users and chat securely' },
-  { name: 'Anonymous Chat Room', stack: 'React · Firebase Firestore', note: 'Rooms with IDs and passwords', href: 'https://github.com/NakulanT/Chat-room' },
-  { name: 'Medical E-commerce', stack: 'React · Node.js · MongoDB Atlas', note: 'Freelance delivery', href: 'https://github.com/NakulanT/Medical-shop' },
+  { name: 'Lineage', icons: ['ml', 'robot', 'mobile'], stack: 'Kotlin · Reinforcement learning (PPO from scratch)', note: 'Evolving 2D ecosystem; creatures learn while the world runs, on desktop and Android', href: 'https://github.com/NakulanT/lineage', post: 'https://nakulant.github.io/blog/lineage/' },
+  { name: 'LBW Decision System', icons: ['eye', 'mobile'], stack: 'YOLOv8 · OpenCV · FastAPI · React Native', note: '98% accuracy from one 2D camera', href: 'https://github.com/NakulanT/2D-DRS' },
+  { name: 'Cattle Behaviour Analysis', icons: ['eye', 'chart', 'web'], stack: 'YOLOv8 · PyTorch · Flask · React', note: '93.59% identification accuracy', href: 'https://github.com/NakulanT/Cattle-behaviour-analysis' },
+  { name: 'Chennai House Price Prediction', icons: ['ml', 'chart', 'web'], stack: 'Python · XGBoost · Scikit-learn · Flask', note: 'Kaggle dataset', href: 'https://github.com/NakulanT/Chennai-house-price-prediction' },
+  { name: 'Tic Tac Toe AI', icons: ['game', 'web'], stack: 'Python · Flask · Min-Max', note: 'Unbeatable computer player', href: 'https://github.com/NakulanT/Tic-Tac-Toe' },
+  { name: 'E-commerce Site', icons: ['cart', 'web'], stack: 'React · Flask · MongoDB · Neo4j', note: 'Full-stack store', href: 'https://github.com/NakulanT/E-Commerse' },
+  { name: 'Real-time Chat', icons: ['chat', 'lock', 'web'], stack: 'React · Firebase · OAuth', note: 'Search users and chat securely' },
+  { name: 'Anonymous Chat Room', icons: ['chat', 'web'], stack: 'React · Firebase Firestore', note: 'Rooms with IDs and passwords', href: 'https://github.com/NakulanT/Chat-room' },
+  { name: 'Medical E-commerce', icons: ['cart', 'web'], stack: 'React · Node.js · MongoDB Atlas', note: 'Freelance delivery', href: 'https://github.com/NakulanT/Medical-shop' },
 ];
