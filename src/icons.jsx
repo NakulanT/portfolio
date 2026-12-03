@@ -9,7 +9,6 @@ const LABEL = {
   robot: 'Agents',
   web: 'Web',
   mobile: 'Mobile',
-  lens: 'Research',
   chart: 'Analytics',
   cloud: 'AWS',
   terminal: 'DevTools',
@@ -72,12 +71,6 @@ const SHAPE = {
     <>
       <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
       <path d="M10.5 18.5h3" />
-    </>
-  ),
-  lens: (
-    <>
-      <circle cx="10.5" cy="10.5" r="6" />
-      <path d="M15 15l5.5 5.5" />
     </>
   ),
   chart: <path d="M4 4v16h16M7.5 15.5l3.5-4.5 3 2.5 5-6.5" />,

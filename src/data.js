@@ -45,7 +45,7 @@ export const work = [
   },
   {
     id: 'pricing',
-    icons: ['ml', 'lens', 'cloud'],
+    icons: ['ml', 'cloud'],
     title: 'Quote price prediction for engineered parts',
     problem: 'Engineers needed a reliable price for new and modified parts early in a quote, before every input was known.',
     solution:
