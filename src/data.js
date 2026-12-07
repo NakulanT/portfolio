@@ -255,15 +255,9 @@ export const timeline = [
   },
 ];
 
-// Ranked: uncommon AI / ML work first, then other full-stack builds.
+// Ranked: uncommon AI / ML work first. Small early builds (Tic Tac Toe, house prices, e-commerce, chat apps) were removed on 2026-12-07.
 export const projects = [
   { name: 'Lineage', icons: ['ml', 'robot', 'mobile'], stack: 'Kotlin · Reinforcement learning (PPO from scratch)', note: 'Evolving 2D ecosystem; creatures learn while the world runs, on desktop and Android', href: 'https://github.com/NakulanT/lineage', post: 'https://nakulant.github.io/blog/lineage/' },
   { name: 'LBW Decision System', icons: ['eye', 'mobile'], stack: 'YOLOv8 · OpenCV · FastAPI · React Native', note: '98% accuracy from one 2D camera', href: 'https://github.com/NakulanT/2D-DRS' },
   { name: 'Cattle Behaviour Analysis', icons: ['eye', 'chart', 'web'], stack: 'YOLOv8 · PyTorch · Flask · React', note: '93.59% identification accuracy', href: 'https://github.com/NakulanT/Cattle-behaviour-analysis' },
-  { name: 'Chennai House Price Prediction', icons: ['ml', 'chart', 'web'], stack: 'Python · XGBoost · Scikit-learn · Flask', note: 'Kaggle dataset', href: 'https://github.com/NakulanT/Chennai-house-price-prediction' },
-  { name: 'Tic Tac Toe AI', icons: ['game', 'web'], stack: 'Python · Flask · Min-Max', note: 'Unbeatable computer player', href: 'https://github.com/NakulanT/Tic-Tac-Toe' },
-  { name: 'E-commerce Site', icons: ['cart', 'web'], stack: 'React · Flask · MongoDB · Neo4j', note: 'Full-stack store', href: 'https://github.com/NakulanT/E-Commerse' },
-  { name: 'Real-time Chat', icons: ['chat', 'lock', 'web'], stack: 'React · Firebase · OAuth', note: 'Search users and chat securely' },
-  { name: 'Anonymous Chat Room', icons: ['chat', 'web'], stack: 'React · Firebase Firestore', note: 'Rooms with IDs and passwords', href: 'https://github.com/NakulanT/Chat-room' },
-  { name: 'Medical E-commerce', icons: ['cart', 'web'], stack: 'React · Node.js · MongoDB Atlas', note: 'Freelance delivery', href: 'https://github.com/NakulanT/Medical-shop' },
 ];
