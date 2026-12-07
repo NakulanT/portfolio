@@ -230,7 +230,7 @@ export const stack = [
 
 export const timeline = [
   {
-    when: 'Apr 2025 – Present',
+    when: 'Jul 2025 – Present',
     title: 'AI Engineer',
     org: 'Grootan Technologies',
     text: 'Agentic GenAI on AWS Bedrock AgentCore, LLM observability and real-time computer vision.',
@@ -242,7 +242,13 @@ export const timeline = [
     text: 'Valid until Sep 2029. Verify at aws.amazon.com/verification with validation number 652e531520584a58985a9edf1868ebf6.',
   },
   {
-    when: 'Jan 2024 – Mar 2025',
+    when: 'Apr 2025 – Jul 2025',
+    title: 'AI Engineer Intern',
+    org: 'Grootan Technologies',
+    text: 'Joined Grootan as an intern before the full-time AI Engineer role.',
+  },
+  {
+    when: 'Jan 2024 – Apr 2025',
     title: 'Machine Learning Intern',
     org: 'iGrads Labs',
     text: 'Built a cattle behaviour monitoring system and a cricket LBW decision app with YOLO, PyTorch and OpenCV.',
