@@ -30,10 +30,20 @@ export const marquee = [
   'CloudWatch', 'FastAPI', 'React', 'TypeScript',
 ];
 
-// Ranked by importance, how uncommon the work is, and how well it shows AI / ML engineering:
-// production ML and vision first, then GenAI systems, then internship ML, then non-AI work.
-// `link` is optional.
+// Ranked by how much of the problem-solving was the owner's, how hard the problem was and AI / ML fit:
+// pricing (owner ran the research end to end) first, then vision, observability, coaching, RAG, CI, tracking,
+// then internship ML, then non-AI work. `part` (optional) says what the owner personally did. `link` is optional.
 export const work = [
+  {
+    id: 'pricing',
+    icons: ['ml', 'cloud'],
+    title: 'Quote price prediction for engineered parts',
+    problem: 'Engineers had to price new and modified parts early in a quote, before every input was known, and needed a number they could trust.',
+    solution:
+      'Framed it as a staged prediction that tightens as the quote fills in. Ran more than 40 model versions against the existing pricing rule, checked each across random splits, rejected the ones that did not hold up and caught inputs that leaked the answer. CatBoost cost and tooling models on SageMaker now put 97.8% of held-out prices within ±5% once all inputs are in, with a ranking model that suggests similar past parts. The method is written up in a 38-page white paper.',
+    part: 'Data analysis, the model experiments, the training-pipeline review and the white paper.',
+    tags: ['CatBoost', 'Learning to rank', 'SageMaker'],
+  },
   {
     id: 'vision',
     icons: ['eye'],
@@ -41,26 +51,29 @@ export const work = [
     problem: 'Face, plate and OCR analytics had to run on many video streams without dropping frames.',
     solution:
       'A configurable plugin pipeline for detection, tracking, face recognition, license plates and OCR that holds ~30 FPS with chained plugins across multiple streams.',
+    part: 'Pipeline work, data annotation, custom model training and pretrained-model integration.',
     tags: ['DeepStream', 'TensorRT', 'ONNX', 'OpenCV'],
-  },
-  {
-    id: 'pricing',
-    icons: ['ml', 'cloud'],
-    title: 'Quote price prediction for engineered parts',
-    problem: 'Engineers needed a reliable price for new and modified parts early in a quote, before every input was known.',
-    solution:
-      'CatBoost models for part cost and tooling that return a price and a range as the quote fills in, plus a ranking model that suggests similar past parts. 97.8% of test quotes land within ±5% once all inputs are in. Served from a SageMaker endpoint beside the quoting tool.',
-    tags: ['CatBoost', 'Learning to rank', 'SageMaker'],
   },
   {
     id: 'observability',
     icons: ['robot', 'chart', 'cloud'],
     title: 'LLM observability',
-    problem: 'AI agents were a black box for cost and behaviour.',
+    problem: 'AI agents were a black box for cost and behaviour, and the hand-built dashboards broke silently whenever a log line changed.',
     solution:
-      'Traces and custom metrics with 4 Grafana dashboards (home, user, session, turn) showing token usage by human, tool and agent.',
+      'Traced the breakages to log-format changes that broke the CloudWatch parse patterns, and worked around Grafana\'s limits on log-based variables. Then generalised the logging and 4 dashboards (home, user, session, turn) of token usage by human, tool and agent into a package that builds them for any AWS account from one runtime ARN.',
+    part: 'Root-cause analysis, the package design, its tests and the PyPI releases.',
     tags: ['CloudWatch', 'OpenTelemetry', 'Grafana'],
     link: { label: 'Open-sourced as agentcore-dashboard-metrics', href: 'https://pypi.org/project/agentcore-dashboard-metrics/' },
+  },
+  {
+    id: 'coaching',
+    icons: ['robot', 'eye', 'cloud'],
+    title: 'Personalised AI coaching with pose feedback',
+    problem: 'Onboarding had to feel personal, and learners needed feedback on their poses.',
+    solution:
+      'Scoped onboarding, recommendations and pose validation from the scope document, handover notes and the existing video and database code, not assumptions. Then built a personalised plan and a recommendation plan for every new user, and turned pose validation over video landmark data into actionable feedback.',
+    part: 'Scoping, the ticket breakdown, the plan design and the agent build.',
+    tags: ['Strands Agents', 'Bedrock AgentCore'],
   },
   {
     id: 'rag',
@@ -69,16 +82,8 @@ export const work = [
     problem: 'Answers in a medical setting had to be relevant and safe.',
     solution:
       'Tuned chunking and retrieval with LangChain on AgentCore so answers stay relevant, and designed sync and async guardrails that block unsafe and out-of-scope responses.',
+    part: 'Retrieval tuning and the guardrail design.',
     tags: ['LangChain', 'AgentCore', 'Guardrails'],
-  },
-  {
-    id: 'coaching',
-    icons: ['robot', 'eye', 'cloud'],
-    title: 'Personalised AI coaching with pose feedback',
-    problem: 'Onboarding had to feel personal, and learners needed feedback on their poses.',
-    solution:
-      'A personalised plan and a recommendation plan for every new user, plus pose validation over video landmark data turned into actionable feedback.',
-    tags: ['Strands Agents', 'Bedrock AgentCore'],
   },
   {
     id: 'ci',
@@ -86,7 +91,8 @@ export const work = [
     title: 'CI pipeline with AI code review',
     problem: 'The same CI checks were copied between repositories and drifted, with a separate copy for GitLab and for GitHub.',
     solution:
-      'One npm package with lint, tests, secret, SAST and dependency scans, plus an AI code review that leaves one comment on each merge request. GitLab CI and GitHub Actions run the same commands, and tool versions are pinned in one file.',
+      'Wrote nine requirements, compared five ways to share CI across GitLab and GitHub and found none met them all, then shipped the best trade-off: one npm package with lint, tests, secret, SAST and dependency scans, plus an AI code review that leaves one comment on each merge request. Both platforms run the same commands, and tool versions are pinned in one file.',
+    part: 'Requirements, the option research, the package and its releases.',
     tags: ['Claude Code', 'GitLab CI', 'GitHub Actions', 'npm'],
     link: { label: 'Open-sourced as @ci-guardian/ai-pipeline', href: 'https://www.npmjs.com/package/@ci-guardian/ai-pipeline' },
   },
@@ -97,6 +103,7 @@ export const work = [
     problem: 'Managers checked Jira, YouTrack and Zoho People separately to see hours and status.',
     solution:
       'An agent with tool calling over Jira, YouTrack and Zoho People, so managers simply ask in plain language and get live answers, plus automated billing reports.',
+    part: 'The agent and its tool integrations.',
     tags: ['Strands Agents', 'Tool calling'],
   },
   {
@@ -210,8 +217,8 @@ export const principles = [
   },
   {
     n: '02',
-    title: 'Design the whole experience',
-    text: 'Onboarding flows, agent responses, dashboards, interfaces. A model is only useful when the people around it can understand and trust it.',
+    title: 'Prove it on data',
+    text: 'Every idea gets a baseline, a held-out test and a leakage check, and the ones that don\'t hold up are written down with the reason.',
   },
   {
     n: '03',
@@ -233,7 +240,7 @@ export const timeline = [
     when: 'Jul 2025 – Present',
     title: 'AI Engineer',
     org: 'Grootan Technologies',
-    text: 'Agentic GenAI on AWS Bedrock AgentCore, LLM observability and real-time computer vision.',
+    text: 'Pricing models, agentic GenAI on AWS Bedrock AgentCore, LLM observability and real-time computer vision, from scoping the problem to production.',
   },
   {
     when: 'Sep 2026',

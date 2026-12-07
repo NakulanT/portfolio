@@ -129,6 +129,7 @@ em { font-style: italic; font-family: var(--serif); color: var(--accent); }
 .work-cols { display: grid; grid-template-columns: 1fr 1.35fr; gap: 28px; }
 .mini { display: block; font: 500 11px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
 .work-cols p { font-size: 15.5px; color: var(--ink-2); }
+.mini-gap { margin-top: 20px; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
 .tags li { font: 500 12px/1 var(--mono); padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); }
 .work-link {

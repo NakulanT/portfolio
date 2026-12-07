@@ -99,11 +99,11 @@ export default function App() {
               </a>
           </div>
           <h1 className="hero-title reveal">
-            I build AI that <em>people can trust</em>, run and understand.
+            I solve business problems with AI and <em>prove the answer holds</em>.
           </h1>
           <p className="hero-lede reveal">
-            Agentic GenAI on AWS Bedrock AgentCore, observable LLM systems and real-time computer vision,
-            designed from the problem outward.
+            I pin down what the business actually needs, test the options against real data and ship what
+            holds up: pricing models, agentic GenAI on AWS, LLM observability and real-time computer vision.
           </p>
           <div className="hero-actions reveal">
             <a className="btn btn-dark" href={email.href}>Say hello</a>
@@ -111,7 +111,7 @@ export default function App() {
           </div>
         </section>
 
-        <Section id="work" mood="work" label="Selected work" title="Problems first, then the system that solves them.">
+        <Section id="work" mood="work" label="Selected work" title="Hard problems I worked out, and what shipped.">
           <ol className="work">
             {work.map((w, i) => (
               <li key={w.id} className="work-item reveal">
@@ -122,8 +122,11 @@ export default function App() {
                     <Icons list={w.icons} />
                   </div>
                   <div className="work-cols">
-                    <div><span className="mini">Problem</span><p>{w.problem}</p></div>
-                    <div><span className="mini">What I built</span><p>{w.solution}</p></div>
+                    <div>
+                      <span className="mini">Problem</span><p>{w.problem}</p>
+                      {w.part && <><span className="mini mini-gap">My part</span><p>{w.part}</p></>}
+                    </div>
+                    <div><span className="mini">How I solved it</span><p>{w.solution}</p></div>
                   </div>
                   <ul className="tags">{w.tags.map((t) => <li key={t}>{t}</li>)}</ul>
                   {w.link && (
